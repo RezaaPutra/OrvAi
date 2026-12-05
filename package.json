@@ -1,0 +1,9 @@
+{
+  "name": "orv-ai-troubleshooting",
+  "description": "Orv AI: chatbot troubleshooting teknologi digital (TF-IDF + Cosine) dengan evaluasi generalisasi",
+  "scripts": {
+    "test": "node tests/run.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

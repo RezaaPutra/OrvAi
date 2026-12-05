@@ -1,0 +1,28 @@
+CONTOH DOKUMEN PENGETAHUAN ORV AI
+Panduan ringkas ini dibuat sebagai contoh demonstrasi unggah dokumen. Isinya ringkasan penulis berdasarkan dokumentasi resmi yang dicantumkan pada REFERENSI.md. Tanyakan isinya dengan menyebut panduan atau dokumen pada pertanyaan.
+
+1. WI-FI WINDOWS
+Pastikan Wi-Fi aktif dan Mode Pesawat nonaktif. Pastikan perangkat berada dalam jangkauan router. Uji jaringan dengan perangkat lain untuk membedakan apakah sumber masalah berasal dari laptop, router, atau penyedia internet. Gunakan pemecah masalah jaringan Windows, lalu mulai ulang router dan komputer bila koneksi masih gagal.
+Sumber: Microsoft Support, Memperbaiki masalah koneksi Wi-Fi di Windows.
+https://support.microsoft.com/id-id/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+2. PENYIMPANAN WINDOWS
+Periksa penggunaan penyimpanan pada Pengaturan > Sistem > Penyimpanan. Tinjau file sementara sebelum menghapusnya dan gunakan fitur Storage Sense atau Pembersihan Disk. Jangan menghapus folder sistem secara manual.
+Sumber: Microsoft Support, Mengosongkan ruang drive di Windows.
+https://support.microsoft.com/id-id/windows/experience/storage-filemanagement/free-up-drive-space-in-windows
+
+3. PEMULIHAN FILE TERHAPUS
+Periksa Recycle Bin terlebih dahulu. Klik kanan file yang dicari lalu pilih Restore agar file kembali ke lokasi semula. Bila file tidak ada di Recycle Bin, periksa cadangan OneDrive atau File History. Jika file hilang dari penyimpanan lokal dan tidak ada cadangan, Windows File Recovery dapat dicoba. Hentikan penulisan data baru ke drive yang bersangkutan agar peluang pemulihan tidak berkurang.
+Sumber: Microsoft Support, Windows File Recovery.
+https://support.microsoft.com/id-id/windows/experience/backup-recovery/windows-file-recovery
+
+4. KEAMANAN DIGITAL
+Jangan membuka tautan mencurigakan, jangan memberikan kata sandi atau OTP, verifikasi pengirim melalui kanal resmi, dan aktifkan autentikasi multifaktor. Jika kredensial telah diberikan ke situs mencurigakan, buka layanan resmi secara manual untuk mengubah kata sandi.
+Sumber: CISA, Secure Our World, 4 Easy Ways to Stay Safe Online.
+https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf
+
+5. WINDOWS UPDATE GAGAL
+Mulai ulang komputer dan pastikan ruang penyimpanan mencukupi. Jalankan pemecah masalah Windows Update melalui Pengaturan, lalu coba periksa pembaruan kembali. Catat kode kesalahan yang muncul karena kode tersebut membantu mencari panduan yang lebih spesifik.
+Sumber: Microsoft Support, Memecahkan masalah saat memperbarui Windows.
+https://support.microsoft.com/id-id/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows
+

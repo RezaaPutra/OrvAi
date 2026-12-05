@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Orv AI adalah prototipe chatbot troubleshooting teknologi digital berbasis TF-IDF dan Cosine Similarity.">
+<title>Orv AI – Asisten Troubleshooting Teknologi Digital</title>
+<link rel="icon" href="assets/icon.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<div class="scrim" id="scrim"></div>
+<aside class="side">
+ <div class="brand"><img src="assets/icon.webp" alt="Maskot Orv"><span>Orv AI</span></div>
+ <button class="nav" id="newChat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4a8 8 0 1 0 8 8"/><path d="M18 2.5v5M15.5 5h5"/></svg>Percakapan Baru</button>
+ <div class="hh">RIWAYAT CHAT</div>
+ <div id="hist"></div>
+ <div class="sb">
+ <button class="reset" id="reset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 3v5h5"/></svg>Reset Sesi</button></div>
+</aside>
+<main>
+ <header><div class="hl"><button class="menu" id="menuBtn" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Orv AI · Asisten Teknologi Digital</h1></div><div class="hb"><button class="exit" id="kBtn" aria-label="Pengaturan pengetahuan" title="Pengaturan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="exit" id="exitBtn" title="Mulai ulang sesi" aria-label="Mulai ulang sesi (menghapus riwayat percakapan)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></button></div></header>
+ <div class="cols">
+  <section class="chat">
+   <div class="ch">Bantuan Teknologi <span class="pill">Lokal</span><button class="aib" id="btnAI">Proses AI</button></div>
+   <div id="msgs" aria-live="polite"></div>
+   <div class="inp"><input id="q" maxlength="240" autocomplete="off" placeholder="Ajukan pertanyaan tentang masalah teknologi atau Orv AI..." aria-label="Pertanyaan atau kendala teknologi"><button id="send" aria-label="Kirim"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button></div>
+   <div id="err" role="alert"></div><p class="note">Orv AI adalah prototipe akademik dengan saran awal berdasarkan basis pengetahuan dan sumber rujukan yang tersedia.</p>
+  </section>
+  <aside class="xai"><div class="ch">Penjelasan Proses AI<button class="xc" id="xClose" aria-label="Tutup">×</button></div><div id="xai"></div></aside>
+ </div>
+</main>
+</div>
+<dialog id="kdlg"><div class="dh"><h2>Pengaturan Pengetahuan</h2><button class="tbtn" id="kClose">Tutup</button></div>
+<div class="kb">
+<div class="kcard"><h3>Tambah dari dokumen</h3><p class="hint">Lampirkan panduan troubleshooting atau dokumentasi teknis. Orv AI mengekstrak teks, membaginya menjadi bagian, lalu mencari bagian yang paling relevan ketika pengguna bertanya. Jawaban dokumen menampilkan nama berkas dan nomor halaman/bagian. Dokumen menjadi sumber pengetahuan lokal, bukan otomatis diverifikasi kebenarannya.</p><input type="file" id="pF" multiple accept=".pdf,.docx,.txt,.md,.csv,application/pdf"><p class="hint">Format: PDF, Word (.docx), TXT, MD, CSV. Dokumen hasil scan berbentuk gambar belum didukung. Dokumen diproses dan disimpan di browser perangkat ini. Jangan unggah dokumen rahasia, kredensial, atau data pribadi.</p><div id="pMsg" role="status"></div><div id="pList"></div></div>
+<details class="kopt" id="kdet"><summary>Tambah manual (opsional)</summary>
+<p class="hint">Masukkan pengetahuan troubleshooting. Setiap contoh pertanyaan menjadi bahan latih. Untuk fakta atau langkah teknis, cantumkan sumber resmi yang dapat diperiksa.</p>
+<label>Judul topik<input id="kT" maxlength="60" placeholder="Contoh: Wi-Fi Windows tidak tersambung" autocomplete="off"></label>
+<label>Contoh pertanyaan (satu per baris, disarankan 3 atau lebih)<textarea id="kE" rows="5" placeholder="Mengapa Wi-Fi laptop tidak dapat terhubung?&#10;Mengapa Wi-Fi Windows gagal tersambung?&#10;Bagaimana cara memperbaiki koneksi Wi-Fi?"></textarea></label>
+<label>Jawaban<textarea id="kA" rows="4" maxlength="1500" placeholder="Tuliskan langkah pemeriksaan yang aman, batasan, dan kapan perlu bantuan teknisi."></textarea></label>
+<label>Detail lanjutan (opsional, untuk “jelaskan lebih detail”)<textarea id="kM" rows="3" maxlength="1500"></textarea></label>
+<label>Judul sumber (disarankan untuk fakta teknis)<input id="kS" maxlength="120" placeholder="Contoh: Panduan resmi Microsoft Support" autocomplete="off"></label>
+<label>URL sumber (opsional)<input id="kU" type="url" maxlength="500" placeholder="https://..." autocomplete="url"></label>
+<div class="kr"><button class="kp" id="kSave">Simpan &amp; pelajari</button><button class="tbtn" id="kCancel" hidden>Batal ubah</button></div>
+<div id="kMsg" role="status"></div>
+<h3>Pengetahuan tambahan Anda</h3><div id="kList"></div>
+<p class="hint" id="kBase"></p>
+<details><summary>Cadangkan / pulihkan (JSON)</summary><p class="hint">Tekan “Tampilkan JSON” lalu salin untuk cadangan. Untuk memulihkan, tempel JSON di kolom lalu tekan “Muat dari kolom”.</p><textarea id="kJ" rows="6" spellcheck="false" style="width:100%"></textarea><div class="kr" style="margin-top:8px"><button class="tbtn" id="kExp">Tampilkan JSON</button><button class="tbtn" id="kCopy">Salin</button><button class="tbtn" id="kImp">Muat dari kolom</button></div></details>
+</details>
+</div></dialog>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
