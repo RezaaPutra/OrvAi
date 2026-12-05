@@ -10,7 +10,27 @@ Orv AI adalah prototipe chatbot untuk membantu pengguna melakukan pemeriksaan aw
 
 Aplikasi memberikan panduan umum yang bersumber dari dokumentasi resmi. Hasilnya bukan diagnosis pasti dan bukan pengganti dukungan teknis atau pusat servis. Langkah teknis dapat berbeda menurut merek, model, versi sistem operasi, dan konfigurasi perangkat.
 
-## 2. Fitur
+## 2 Persyaratan Sistem dan Dependensi
+
+### Kebutuhan Menjalankan Aplikasi
+- Sistem operasi Windows 10/11 atau sistem operasi lain yang mendukung Python.
+- Browser modern seperti Google Chrome atau Microsoft Edge.
+- Python 3 untuk menjalankan server HTTP lokal.
+
+### Komponen Pendukung
+- HTML5, CSS, dan JavaScript untuk pengembangan aplikasi.
+- PDF.js 3.11.174 untuk ekstraksi teks PDF, sudah disertakan secara lokal pada folder `vendor/`.
+- DecompressionStream API untuk mendukung ekstraksi dokumen DOCX pada browser yang kompatibel.
+- localStorage untuk menyimpan pengetahuan tambahan dan dokumen pada browser lokal.
+
+### Kebutuhan Pengujian
+- Node.js untuk menjalankan pengujian otomatis.
+- Pengujian dapat dijalankan dengan `node tests/run.js` atau `npm test`.
+
+### Catatan
+Aplikasi tidak memerlukan database server, API key, maupun instalasi dependensi melalui `npm install` untuk penggunaan normal. Library pendukung PDF sudah disediakan di dalam repository.
+
+## 3. Fitur
 
 - 23 topik troubleshooting, 6 topik tanya-jawab tentang Orv AI, serta intent sapaan dan terima kasih (31 intent bawaan seluruhnya).
 - Memahami variasi bahasa formal, bahasa sehari-hari, singkatan, sinonim, typo ringan, dan kalimat singkat yang belum lengkap.
@@ -25,7 +45,7 @@ Aplikasi memberikan panduan umum yang bersumber dari dokumentasi resmi. Hasilnya
 - Cadangan/pemulihan JSON untuk pengetahuan manual.
 - Antarmuka responsif untuk desktop dan ponsel.
 
-## 3. Topik Knowledge Base
+## 4. Topik Knowledge Base
 
 | ID | Topik | Sumber utama |
 |---|---|---|
@@ -61,7 +81,7 @@ Aplikasi memberikan panduan umum yang bersumber dari dokumentasi resmi. Hasilnya
 
 Cakupan sumber bersifat spesifik. Contohnya, panduan overheating Dell tidak boleh dianggap sebagai prosedur resmi untuk semua merek; artikel baterai Microsoft berlaku untuk Windows. Rincian URL, penerbit, ruang lingkup, dan referensi ilmiah kandidat ada di `REFERENSI.md`.
 
-## 4. Struktur proyek
+## 5. Struktur proyek
 
 ```text
 index.html
@@ -79,7 +99,7 @@ tests/ui-smoke-check.md # catatan pemeriksaan antarmuka Chromium
 REFERENSI.md             # daftar pustaka dan dokumentasi sumber
 ```
 
-## 5. Perbaikan berdasarkan pengujian dan audit
+## 6. Perbaikan berdasarkan pengujian dan audit
 
 - Konteks percakapan: pertanyaan teknis baru tidak lagi ditimpa konteks FAQ Orv AI sebelumnya. Sistem memeriksa penanda topik teknis sebelum memakai konteks, sedangkan balasan singkat seperti "masih sama" dan "RAM-nya 95%" tetap memakai konteks.
 - Gaya bahasa: contoh pertanyaan awal dan saran fallback memakai bahasa Indonesia formal; jawaban menyesuaikan gaya formal/informal pengguna, atau mengikuti instruksi eksplisit.
@@ -91,7 +111,7 @@ REFERENSI.md             # daftar pustaka dan dokumentasi sumber
 - Tombol "Keluar" diberi label "Mulai ulang sesi" karena hanya mereset sesi.
 - Pengujian: tiga set evaluasi generalisasi (H, I, K), metrik per kelas, analisis sensitivitas ambang, dan pengukuran tumpang tindih uji regresi dengan contoh latih.
 
-## 6. Cara menjalankan
+## 7. Cara menjalankan
 
 Kebutuhan: browser modern dan Python 3 (untuk server lokal) atau server statis lain. Tidak diperlukan database dan tidak ada API key.
 
@@ -109,7 +129,7 @@ Jika perintah `py` tidak tersedia, coba `python -m http.server 8000`. Pada macOS
 
 Jangan menjalankan lewat `file://` jika fitur PDF worker tidak berfungsi; gunakan server lokal seperti di atas.
 
-## 7. Cara kerja metode AI
+## 8. Cara kerja metode AI
 
 ```mermaid
 flowchart TD
@@ -156,7 +176,7 @@ Skor Cosine bukan probabilitas. Ambang adalah parameter heuristik yang harus die
 
 Teks dari PDF/DOCX/TXT/MD/CSV diekstrak dan dipecah menjadi passage. Passage diberi vektor TF-IDF dan dibandingkan dengan pertanyaan pengguna. Sistem menampilkan passage terpilih, nama dokumen, dan nomor halaman atau bagian. Dokumen yang diunggah diproses di browser dan disimpan pada localStorage perangkat yang sama. Sistem tidak otomatis memverifikasi isi dokumen.
 
-## 8. Pengujian
+## 9. Pengujian
 
 Jalankan:
 
@@ -183,7 +203,7 @@ Kegagalan Set K: (1) "Foto-foto di laptop terhapus tidak sengaja, bisa dikembali
 
 **Pengujian antarmuka.** Antarmuka dijalankan di Chromium headless (Playwright) pada lingkungan pengembangan: beranda, validasi input, pergantian gaya bahasa, ambiguitas, panel proses AI, unggah dan pencarian TXT/DOCX/PDF, penolakan dokumen ganda, penyimpanan setelah muat ulang, dan tampilan 390 px tanpa gulir horizontal. Tangkapan layar ada di `tests/screenshots/`, hasil ringkas di `tests/ui-smoke-check.md`. Pengujian ini tidak menggantikan pencobaan langsung Anda di Chrome/Edge sebelum demonstrasi.
 
-## 9. Pengelolaan pengetahuan dan data
+## 10. Pengelolaan pengetahuan dan data
 
 - Pengetahuan bawaan ada di `js/knowledge.js`. Ubah jawaban hanya setelah memeriksa sumber dan cakupan perangkatnya.
 - Untuk menambah pengetahuan manual, buka tombol Pengaturan → Tambah manual. Masukkan setidaknya satu contoh pertanyaan; untuk fakta/langkah teknis, sertakan judul dan URL sumber HTTPS.
@@ -191,7 +211,7 @@ Kegagalan Set K: (1) "Foto-foto di laptop terhapus tidak sengaja, bisa dikembali
 - Pengetahuan manual dan dokumen disimpan di localStorage browser pada perangkat yang sama. Hapus data situs/browser dapat menghapusnya. Gunakan fitur cadangan JSON untuk pengetahuan manual; file unggahan perlu disimpan ulang jika pindah perangkat.
 - Data uji dan variasi contoh disusun manual oleh pengembang; bukan kumpulan data pribadi pengguna.
 
-## 10. Batasan dan keselamatan
+## 11. Batasan dan keselamatan
 
 - Klasifikasi berbasis kemiripan teks dan aturan pengarah terbatas; sistem tidak memahami makna seperti model bahasa generatif. Kalimat yang jauh dari contoh dapat memicu fallback atau panduan awal yang perlu diperjelas.
 - Jawaban adalah panduan awal, dapat berbeda menurut perangkat/versi, dan tidak memeriksa perangkat secara langsung.
@@ -203,13 +223,13 @@ Kegagalan Set K: (1) "Foto-foto di laptop terhapus tidak sengaja, bisa dikembali
 - Gerbang kata kunci wajib per topik (`REQUIRED_TERMS`) membuat kalimat yang tidak memuat satu pun kata kunci topik jatuh ke fallback walau maknanya jelas bagi manusia.
 - Pada evaluasi generalisasi Set K masih ada 2 jawaban yakin yang salah (lihat bagian 8). Contoh: "Apa Orv AI bisa memperbaiki laptop saya langsung?" dijawab sebagai kemampuan, bukan batasan.
 
-## 11. Dependensi dan atribusi
+## 12. Dependensi dan atribusi
 
 - **PDF.js 3.11.174** (Mozilla) untuk ekstraksi teks PDF; lisensi Apache-2.0 disertakan pada `vendor/LICENSE-pdfjs.txt`.
 - **Plus Jakarta Sans** dari Google Fonts (opsional; fallback ke font sistem jika offline).
 - Selain itu, mesin NLP dibuat dalam JavaScript proyek dan tidak memanggil API AI eksternal.
 
-## 12. Pengungkapan bantuan AI generatif
+## 13. Pengungkapan bantuan AI generatif
 
 > ChatGPT (OpenAI) digunakan sebagai alat bantu audit kode, pembahasan rancangan, debugging, penyusunan beberapa perubahan program, pembuatan skenario pengujian, dan pemeriksaan dokumentasi pada tahap awal pengembangan.
 >
@@ -219,7 +239,7 @@ Kegagalan Set K: (1) "Foto-foto di laptop terhapus tidak sengaja, bisa dikembali
 >
 > Penulis tetap bertanggung jawab meninjau, memahami, menjalankan, serta mampu menjelaskan seluruh kode dan hasilnya.
 
-## 13. Identitas akademik
+## 14. Identitas akademik
 
 Nama, NIM, kelas, program studi, dosen pengampu, dan tahun akademik tercantum pada sampul laporan UAS.
 
